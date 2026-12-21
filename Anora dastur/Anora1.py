@@ -134,6 +134,8 @@ for k in range(1,tmax+1):
     for j in range(M):    
         for i in range(N+1):
             eps[i,j,k]=Por(i,j,k)
+    # Use the intermediate low-mobility trace for the second mobile sweep.
+    s[:] = c1[:,0,k]
     half_step = c[:,:,k].copy()
     for i in range(1, N):
         progonka2(i,k,half_step)

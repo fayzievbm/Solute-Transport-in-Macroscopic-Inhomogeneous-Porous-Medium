@@ -4,7 +4,7 @@ This repository contains the Python source and archived numerical results for th
 
 ## Files
 
-- `Anora dastur/Anora1.py` is a directional finite-difference prototype with parameters set in the source. Its second half-step now takes the upstream concentration along the streamwise axis from a saved half-step field. The archived results predate this correction.
+- `Anora dastur/Anora1.py` is a directional finite-difference prototype with parameters set in the source. Its second half-step takes the upstream concentration along the streamwise axis from a saved half-step field. The second mobile sweep uses the intermediate low-mobility interface concentration, as specified in Equation (56) of the revised manuscript. The archived results predate these corrections.
 - `Anora dastur/modulAnora.py` contains plotting functions.
 - `Anora dastur/Anora 20062023/anora1.py` is the archived plotting script. It reads `dvu38a.txt` and `dvu39b.txt` with its current settings.
 - `Anora dastur/Anora 20062023/` also contains raw `.out` files for runs 32, 33, 36, and 38, text tables, and PNG plots. The archived scripts and result files are included as supplied.
