@@ -65,14 +65,19 @@ def progonka1(j,k):
     for i in range(N-1,-1,-1):
         c[i,j,k]=alpha[i]+bet[i]*c[i+1,j,k];
 
-def progonka2(i,k):
-    A=0.5*tau*(D2/(h2*h2)+u/h1)
+def progonka2(i,k,half_step):
+    A=0.5*tau*D2/(h2*h2)
     B=1+(D2*tau)/(h2*h2)+(0.5*tau*u)/h1
     E=(0.5*tau*D2)/(h2*h2)
     gam[0]=s[i]
     delta[0]=0
     for j in range(1, M):
-        F=D1*(0.5*tau)/(h1*h1)*(c[i-1,j,k]-2*c[i,j,k]+c[i+1,j,k])+(eps[i,j,k]-eps[i,j,k-1])/epsilon+c[i,j,k]
+        axial_diffusion = D1*(0.5*tau)/(h1*h1)*(
+            half_step[i-1,j]-2*half_step[i,j]+half_step[i+1,j]
+        )
+        axial_advection = 0.5*tau*u/h1*half_step[i-1,j]
+        F = (half_step[i,j] + axial_diffusion + axial_advection
+             + (eps[i,j,k]-eps[i,j,k-1])/epsilon)
         gam[j]=(F+A*gam[j-1])/(B-A*delta[j-1]);
         delta[j]=E/(B-A*delta[j-1]);
       
@@ -129,8 +134,9 @@ for k in range(1,tmax+1):
     for j in range(M):    
         for i in range(N+1):
             eps[i,j,k]=Por(i,j,k)
-    for i in range(N):
-        progonka2(i,k)   
+    half_step = c[:,:,k].copy()
+    for i in range(1, N):
+        progonka2(i,k,half_step)
     i=0
     progonka3(i,k)
     for i in range(1,N+1):
